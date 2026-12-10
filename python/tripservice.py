@@ -1,7 +1,6 @@
 
 #!/usr/bin/env python
 
-
 #
 # Exceptions
 #
@@ -23,13 +22,16 @@ class Trip:
 class User:
     def __init__(self):
         self.trips = []
-        self.friend = []
+        self.friends = []
 
     def addFriend(self, user):
-        self.friend.append(user)
+        self.friends.append(user)
 
     def addTrip(self, trip):
         self.trips.append(trip)
+
+    def getFriends(self):
+        return self.friends
 
 
 #
