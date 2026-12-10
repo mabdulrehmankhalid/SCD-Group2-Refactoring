@@ -55,11 +55,19 @@ def _findTripsByUser(user):
     )
 
 
-def getTripsByUser(user):
-    loggedUser = _getLoggedUser()
+def getTripsByUser(user, logged_user_provider=None, trips_provider=None):
+
+    if logged_user_provider is None:
+        logged_user_provider = _getLoggedUser
+
+    if trips_provider is None:
+        trips_provider = _findTripsByUser
+
+    loggedUser = logged_user_provider()
+
     if loggedUser:
         if loggedUser in user.getFriends():
-            return _findTripsByUser(user)
+            return trips_provider(user)
         else:
             return []
     else:
