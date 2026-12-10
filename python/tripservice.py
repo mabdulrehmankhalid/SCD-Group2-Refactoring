@@ -65,13 +65,15 @@ def getTripsByUser(user, logged_user_provider=None, trips_provider=None):
 
     loggedUser = logged_user_provider()
 
-    if loggedUser:
-        if loggedUser in user.getFriends():
-            return trips_provider(user)
-        else:
-            return []
-    else:
+    # Guard clause: user must be logged in
+    if not loggedUser:
         raise UserNotLoggedInException()
+
+    # Guard clause: user must be a friend
+    if loggedUser not in user.getFriends():
+        return []
+
+    return trips_provider(user)
 
 
 if __name__ == "__main__":
